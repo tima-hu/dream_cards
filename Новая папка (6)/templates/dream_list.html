@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Все мечты{% endblock %}
+
+{% block content %}
+<h1>Все мечты</h1>
+
+<form method="get" action="">
+    <label for="category">Фильтр по категории:</label>
+    <select name="category" id="category" onchange="this.form.submit()">
+        <option value="">Все категории</option>
+        <option value="Путешествия" {% if request.GET.category == 'Путешествия' %}selected{% endif %}>Путешествия</option>
+        <option value="Покупки" {% if request.GET.category == 'Покупки' %}selected{% endif %}>Покупки</option>
+        <option value="Навыки" {% if request.GET.category == 'Навыки' %}selected{% endif %}>Навыки</option>
+        <option value="Другое" {% if request.GET.category == 'Другое' %}selected{% endif %}>Другое</option>
+    </select>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Дедлайн</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for dream in dreams %}
+        <tr>
+            <td><a href="{% url 'dreams:detail' dream.id %}">{{ dream.title }}</a></td>
+            <td>{{ dream.category }}</td>
+            <td>{% if dream.deadline %}{{ dream.deadline|date:"d.m.Y" }}{% else %}-{% endif %}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="3">Мечты не найдены.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

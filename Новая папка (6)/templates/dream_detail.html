@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ dream.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ dream.title }}</h1>
+
+<p><strong>Категория:</strong> {{ dream.category }}</p>
+
+{% if dream.deadline %}
+<p><strong>Дедлайн:</strong> {{ dream.deadline|date:"d.m.Y" }}</p>
+{% endif %}
+
+<p><strong>Описание:</strong></p>
+<p>{% if dream.description %}{{ dream.description|linebreaks }}{% else %}<em>Описание отсутствует</em>{% endif %}</p>
+
+<p><small>Добавлено: {{ dream.created_at|date:"d.m.Y H:i" }}</small></p>
+
+<a href="{% url 'dreams:list' %}">← Вернуться к списку</a>
+{% endblock %}

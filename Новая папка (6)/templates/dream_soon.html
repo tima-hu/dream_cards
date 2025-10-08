@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Скоро исполнятся{% endblock %}
+
+{% block content %}
+<h1>Мечты, которые скоро исполнятся ✨</h1>
+
+{% if dreams %}
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Категория</th>
+                <th>Описание</th>
+                <th>Срок исполнения</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dream in dreams %}
+            <tr>
+                <td><a href="{% url 'dreams:dream_detail' dream.pk %}">{{ dream.title }}</a></td>
+                <td>{{ dream.category }}</td>
+                <td>{{ dream.description|truncatechars:80 }}</td>
+                <td>{{ dream.deadline|date:"d.m.Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Пока нет мечт, срок которых скоро наступит 🌙</p>
+{% endif %}
+{% endblock %}
